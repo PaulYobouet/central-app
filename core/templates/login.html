@@ -1,0 +1,54 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Connexion — auth_centralise</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core.css' %}">
+  </head>
+  <body class="app-body pastel-theme pastel-login-page">
+    <main class="container py-5">
+      <section class="pastel-login text-center">
+        <div>
+          <p class="eyebrow mb-2">Hub applicatif</p>
+          <h1 class="pastel-title">Se connecter</h1>
+          <figure class="verse-box text-muted mb-4">
+            <blockquote class="mb-1">“{{ verse.text }}”</blockquote>
+            <figcaption>— {{ verse.reference }}</figcaption>
+          </figure>
+          <div class="color-palette justify-content-center mb-4">
+            <span class="palette-dot dot-mint"></span>
+            <span class="palette-dot dot-violet"></span>
+            <span class="palette-dot dot-saffron"></span>
+            <span class="palette-dot dot-sky"></span>
+            <span class="palette-dot dot-blue"></span>
+            <span class="palette-dot dot-coral"></span>
+            <span class="palette-dot dot-rose"></span>
+            <span class="palette-dot dot-lavender"></span>
+            <span class="palette-dot dot-teal"></span>
+          </div>
+        </div>
+
+        <div class="pastel-login-card glass-card">
+          <img src="{% static 'logo/ggc_logo.svg' %}" alt="GGC" class="login-logo mb-3">
+          <h2 class="h4 fw-semibold mb-4 text-white">Accéder au portail</h2>
+          {% if error %}
+            <div class="alert alert-warning py-2 px-3 rounded-3 small mb-3">
+              {{ error }}
+            </div>
+          {% endif %}
+          <form method="post" class="d-flex flex-column gap-3">
+            {% csrf_token %}
+            <input type="text" name="username" class="pastel-input" placeholder="Nom d'utilisateur ou email" required>
+            <input type="password" name="password" class="pastel-input" placeholder="Mot de passe" required>
+            <button class="btn pastel-btn" type="submit">Connexion</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

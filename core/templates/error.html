@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Erreur — auth_centralise{% endblock %}
+
+{% block content %}
+<div class="alert alert-danger">
+  {{ message|default:"Une erreur est survenue." }}
+</div>
+<a class="btn btn-primary" href="{% url 'dashboard' %}">Retour au tableau de bord</a>
+{% endblock %}
+

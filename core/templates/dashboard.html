@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord — auth_centralise{% endblock %}
+
+{% block body_class %}pastel-theme{% endblock %}
+
+{% block content %}
+<section class="pastel-header text-center mb-5">
+  <p class="eyebrow mb-2">Hub applicatif</p>
+  <h1 class="pastel-title">Vos accès sécurisés</h1>
+  <figure class="verse-box text-muted mb-4">
+    <blockquote class="mb-1">“{{ verse.text }}”</blockquote>
+    <figcaption>— {{ verse.reference }}</figcaption>
+  </figure>
+
+  <div class="color-palette">
+    <span class="palette-dot dot-mint"></span>
+    <span class="palette-dot dot-violet"></span>
+    <span class="palette-dot dot-saffron"></span>
+    <span class="palette-dot dot-sky"></span>
+    <span class="palette-dot dot-blue"></span>
+    <span class="palette-dot dot-coral"></span>
+    <span class="palette-dot dot-rose"></span>
+    <span class="palette-dot dot-lavender"></span>
+    <span class="palette-dot dot-teal"></span>
+  </div>
+</section>
+
+<section>
+  <div class="row g-4 pastel-grid">
+    {% for app in apps %}
+      {% cycle 'card-mint' 'card-violet' 'card-saffron' 'card-sky' 'card-blue' 'card-coral' 'card-rose' 'card-lavender' 'card-teal' as card_color %}
+      <div class="col-12 col-sm-6 col-xl-4">
+        <article class="pastel-card {{ card_color }}">
+          <div class="icon-chip">
+            {% if app.icon %}
+              <img src="{{ app.icon }}" alt="{{ app.name }}" loading="lazy">
+            {% else %}
+              <span>{{ app.name|slice:":2"|upper }}</span>
+            {% endif %}
+          </div>
+          <h2>{{ app.name }}</h2>
+          <p>{{ app.url }}</p>
+          <div class="card-actions">
+            <a class="btn pastel-btn" href="{% url 'launch_app' app.id %}">Lancer</a>
+            <a class="btn pastel-btn ghost" href="{{ app.url }}" target="_blank" rel="noopener">Ouvrir</a>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="pastel-card card-empty">
+          <p>Aucune application ne vous est encore attribuée.</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
